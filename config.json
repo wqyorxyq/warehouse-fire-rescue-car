@@ -1,0 +1,27 @@
+{
+  "project": "仓库消防救援巡检小车",
+  "nearest_target_rule": "latest_passed_safety_exit_or_extinguisher",
+  "fire_behavior": "continue_patrol_and_keep_asking",
+  "after_arrival": "wait_for_web_button_then_resume_patrol",
+  "rescue_arrival_rule": "minimum_travel_then_target_absent_for_consecutive_scans_then_same_target_reappears",
+  "obstacle_behavior": "right_turn_straight_left_turn_rectangular_return_to_line",
+  "obstacle_switch_default": "enabled",
+  "patrol_speed": {
+    "default": 10,
+    "min": 8,
+    "max": 12,
+    "scope": "normal_line_following_only"
+  },
+  "uturn": {
+    "speed": 22,
+    "turn_seconds": 1.1,
+    "settle_seconds": 0.18,
+    "recovery": "uturn_only_bidirectional_small_sweep"
+  },
+  "voice_board": {
+    "port": "/dev/myspeech",
+    "person_ids_env": "CAR_VOICE_PERSON_IDS",
+    "person_ids_default": []
+  },
+  "note": "不累计路线地图。每次识别到火焰、人员、安全出口或灭火器都会短暂停车并记录；人员引导以最近经过的安全出口或灭火器为目标。"
+}

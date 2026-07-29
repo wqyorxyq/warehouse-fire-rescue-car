@@ -1,0 +1,5 @@
+# Prefer Raspberry Pi OS apt packages:
+#   python3-opencv python3-numpy python3-picamera2 python3-serial
+#   alsa-utils espeak-ng espeak-ng-data
+# No Flask is required; the web server uses Python's standard library.
+# Speech_Lib itself is the Yahboom offline voice-board library under /home/pi/...

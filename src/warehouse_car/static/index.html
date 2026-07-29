@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>仓库消防救援小车</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>仓库消防救援小车</h1>
+    <p class="hint">不累计路线地图；最近经过的安全出口或灭火器，就是当前最近安全目标。</p>
+    <section class="grid">
+      <div class="card video"><img src="/video_feed" alt="摄像头画面"></div>
+      <div class="card">
+        <h2>运行控制</h2>
+        <div class="buttons">
+          <button data-api="/api/start" class="primary">启动巡检</button>
+          <button data-api="/api/stop">正常停止</button>
+          <button data-api="/api/emergency" class="danger">紧急停止</button>
+          <button data-api="/api/reset">复位</button>
+        </div>
+        <h2>小车巡线速度</h2>
+        <div class="speed-control">
+          <input id="patrol-speed" type="range" min="8" max="12" step="1" value="10" aria-label="小车巡线速度">
+          <output id="patrol-speed-value" for="patrol-speed">10</output>
+        </div>
+        <p class="hint smalltext">仅调整正常巡线基础速度（安全范围 8～12）；不修改掉头、避障或丢线找线速度。</p>
+        <h2>超声波避障</h2>
+        <div class="buttons obstacle-buttons">
+          <button id="obstacle-enable" data-api="/api/obstacle/enable" class="toggle-on">开启避障</button>
+          <button id="obstacle-disable" data-api="/api/obstacle/disable" class="toggle-off">关闭避障</button>
+        </div>
+        <div id="obstacle-state" class="switch-state">正在读取避障状态…</div>
+        <p class="hint smalltext">开启：巡线遇到近距离物体会绕行；关闭：仍显示超声波距离，但不会执行避障动作，适合识别人脸打印纸。正在进行的避障动作会先完成。</p>
+        <h2>人员引导</h2>
+        <div class="buttons">
+          <button data-api="/api/person/arrived" class="arrived">人员已到达，恢复巡检</button>
+        </div>
+        <p class="hint smalltext">小车到达出口或灭火器后会停车等待；确认人员到达后再按此按钮。</p>
+        <h2>演示测试</h2>
+        <div class="buttons">
+          <button data-api="/api/fire/test">模拟动态火焰</button>
+          <button data-api="/api/person/test">模拟有人</button>
+          <button data-api="/api/alarm/stop">停止报警</button>
+        </div>
+      </div>
+    </section>
+    <section class="grid lower">
+      <div class="card"><h2>实时状态</h2><div id="status" class="status"></div></div>
+      <div class="card"><h2>最近识别记录</h2><div id="records"></div></div>
+    </section>
+    <section class="card"><h2>事件日志</h2><div id="events" class="events"></div></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
